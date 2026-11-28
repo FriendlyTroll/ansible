@@ -44,6 +44,8 @@
             - python3-pyfuse3
             - torbrowser-launcher
             - mkvtoolnix
+            - libhidapi-hidraw0 # Steam Controller 2026
+            - libhidapi-libusb0 # Steam Controller 2026
         update_cache: yes
     tags: packages
 

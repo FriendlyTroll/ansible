@@ -36,5 +36,13 @@
     shell: sudo setcap cap_sys_admin+p $(readlink -f $(which sunshine))
     tags: sunshine
 
+  - name: Install Steam udev rules (needed for Steam Controller 2026)
+    copy: 
+        src: "gaming/60-steam-input.rules"
+        dest: /etc/udev/rules.d/60-steam-input.rules
+
+  - name: Reload udev rules
+    shell: sudo udevadm control --reload-rules && sudo udevadm trigger
+
   become: true
   become_user: root
