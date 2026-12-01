@@ -136,3 +136,36 @@
   lineinfile:
     path: "$HOME/.vimrc"
     line: "autocmd BufRead,BufNewFile */spn-admin/*.y[a]ml set filetype=yaml.ansible"
+
+- block:
+    - name: Get the latest Tarsnap deb packaging key
+      get_url: 
+        url: https://pkg.tarsnap.com/tarsnap-deb-packaging-key.asc
+        dest: /tmp/
+
+    - name: Import gpg key and add tarsnap repo file
+      shell: |
+        gpg --dearmor /tmp/tarsnap-deb-packaging-key.asc
+        mv /tmp/tarsnap-deb-packaging-key.asc.gpg /usr/share/keyrings/tarsnap-archive-keyring.gpg
+        echo "deb [signed-by=/usr/share/keyrings/tarsnap-archive-keyring.gpg] http://pkg.tarsnap.com/deb/{{ ansible_distribution_release }} ./" | sudo tee -a /etc/apt/sources.list.d/tarsnap.list
+
+    # doesn't work
+    # - name: Add tarsnap repo
+    #   deb822_repository:
+    #     name: tarsnap
+    #     signed_by: https://pkg.tarsnap.com/tarsnap-deb-packaging-key.asc
+    #     uris: http://pkg.tarsnap.com/deb/{{ ansible_distribution_release }}
+    #     suites: '{{ ansible_distribution_release }}'
+    #     components:
+    #       - stable
+
+    - name: Install tarsnap
+      apt:
+        update_cache: true
+        name:
+          - tarsnap 
+
+  become: true
+  become_user: root
+  tags: tarsnap
+
