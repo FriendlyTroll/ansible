@@ -144,10 +144,12 @@
         dest: /tmp/
 
     - name: Import gpg key and add tarsnap repo file
-      shell: |
-        gpg --dearmor /tmp/tarsnap-deb-packaging-key.asc
-        mv /tmp/tarsnap-deb-packaging-key.asc.gpg /usr/share/keyrings/tarsnap-archive-keyring.gpg
-        echo "deb [signed-by=/usr/share/keyrings/tarsnap-archive-keyring.gpg] http://pkg.tarsnap.com/deb/{{ ansible_distribution_release }} ./" | sudo tee -a /etc/apt/sources.list.d/tarsnap.list
+      shell:
+        cmd: |
+          gpg --dearmor /tmp/tarsnap-deb-packaging-key.asc
+          mv /tmp/tarsnap-deb-packaging-key.asc.gpg /usr/share/keyrings/tarsnap-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/tarsnap-archive-keyring.gpg] http://pkg.tarsnap.com/deb/{{ ansible_distribution_release }} ./" | sudo tee -a /etc/apt/sources.list.d/tarsnap.list
+        creates: /etc/apt/sources.list.d/tarsnap.list
 
     # doesn't work
     # - name: Add tarsnap repo
